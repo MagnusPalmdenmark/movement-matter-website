@@ -235,84 +235,155 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
   footer{grid-template-columns:1fr}
   footer .cols{flex-wrap:wrap;gap:32px}
 }
+
+/* ---- waitlist home ---- */
+.head .r .jbtn{border:1px solid var(--ink);padding:10px 16px}
+.head .r .jbtn:hover{background:var(--ink);color:var(--paper);opacity:1}
+.w-hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 110px)}
+.w-hero .ph{position:relative;overflow:hidden;background:#E9E3DC;min-height:520px}
+.w-hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.w-hero .panel{background:var(--deep);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:64px clamp(24px,6vw,96px)}
+.w-hero h1{margin:18px 0 20px;font-size:clamp(40px,5.4vw,80px);line-height:.95;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
+.w-hero p.lead{margin:0 0 36px;max-width:420px;color:#E8CFC4;font-size:16px;line-height:1.6}
+.w-hero .lform{margin:0;max-width:440px}
+.w-hero .fine,.w-hero .err{text-align:left}
+.w-hero .ok{font-size:16px}
+.belief{padding:clamp(96px,12vw,168px) var(--pad);max-width:1100px}
+.belief p{margin:0;font-size:clamp(28px,4.2vw,60px);line-height:1.08;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.belief p + p{margin-top:.5em}
+.belief p.m{color:#B9AFA8}
+.belief .caps{display:block;margin-bottom:32px;color:var(--mute)}
+.drop{padding:clamp(0px,0vw,0px) 0 clamp(96px,10vw,140px)}
+.drop .sec-head{margin-bottom:16px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#E9E3DC}
+.drop .cap{padding:18px var(--pad) 0;color:var(--mute);font-size:13px;max-width:560px}
+.trio-w{padding:clamp(96px,10vw,140px) 0 0}
+.trio-w .m-head{padding:0 var(--pad)}
+.trio-w figcaption{padding-left:var(--pad)}
+.after{margin:14px 0 0;font-size:13px}
+.after a{border-bottom:1px solid currentColor}
+footer > .logo{justify-self:start}
+@media (max-width:900px){
+  .w-hero{grid-template-columns:1fr;min-height:0}
+  .w-hero .ph{min-height:0;aspect-ratio:5/4}
+  .w-hero .ph img{object-position:center 12%}
+  .w-hero .panel{padding:48px var(--pad) 56px}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+  .head .r .jbtn{padding:8px 10px;font-size:10px}
+  .dsk{display:none}
+}
+
+.w-hero .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.letter{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--white)}
+.letter .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#E9E3DC}
+.letter .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.letter .txt{padding:64px clamp(24px,7vw,120px)}
+.letter .txt p{margin:22px 0 0;max-width:460px;font-size:clamp(17px,1.5vw,21px);line-height:1.55}
+.letter .txt p:first-of-type{margin-top:28px}
+.letter .sig{font-weight:700;letter-spacing:.06em}
+.strip figure{margin:0}
+.strip figcaption{padding:12px 14px 0;font-size:13px;color:var(--mute)}
+.strip figcaption b{color:var(--ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-right:6px}
+.strip figcaption i{display:block;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.where{padding:0 var(--pad) clamp(96px,10vw,140px);max-width:900px}
+.where .pillars{margin:8px 0 32px}
+@media (max-width:900px){
+  .letter{grid-template-columns:1fr}
+  .letter .txt{padding:48px var(--pad) 56px}
+  .strip figure{flex:0 0 62%;scroll-snap-align:start}
+  .strip figure img{width:100%}
+}
 </style>
 </head>
 <body>
 
-<div class="bar">Drop 01 sold out — join the list for Drop 02</div>
+<div class="bar">In the making — be here from the beginning</div>
 
 <header>
   <div class="wrap head">
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-    <nav class="caps" aria-label="Main"><a href="#shop">Shop</a><a href="#mission">Mission</a></nav>
+    <nav class="caps" aria-label="Main"><a href="#home">Home</a><a href="#mission">Mission</a></nav>
     <a href="#home" class="logo" aria-label="Movement Matter — home"><span class="l1">MOVEMENT</span><span class="l2">MATTER</span></a>
-    <div class="r caps"><a href="#join" class="hm" data-join>Join the list</a><a href="#" id="bag">Bag (0)</a></div>
+    <div class="r caps"><a href="#join" class="jbtn" data-join>Sign up<span class="dsk"> — be here from the start</span></a></div>
   </div>
-  <div class="mnav caps" id="mnav"><a href="#shop">Shop</a><a href="#mission">Mission</a><a href="#join" data-join>Join the list</a></div>
+  <div class="mnav caps" id="mnav"><a href="#home">Home</a><a href="#mission">Mission</a><a href="#join" data-join>Sign up</a></div>
 </header>
 
 <main>
 <!-- HOME -->
 <section class="view" id="view-home">
-  <section class="slider" id="slider" aria-roledescription="carousel" aria-label="Movement Matter">
-    <div class="track" id="track">
-      <div class="slide" aria-roledescription="slide" aria-label="1 of 3">
-        <img src="hero-fibres.jpg" alt="Natural fibres for real movement — woman in motion in a black top" style="object-position:center 56%">
-        <a class="s-btn" href="#mission">Read our mission</a>
-      </div>
-      <div class="slide" aria-roledescription="slide" aria-label="2 of 3">
-        <video src="hero-coming.mp4" poster="hero-coming-poster.jpg" muted loop playsinline aria-label="Short film: view of a beach from an open van door" style="object-position:center 60%"></video>
-        <a class="s-btn" href="#join" data-join>Join the list</a>
-      </div>
-      <div class="slide" aria-roledescription="slide" aria-label="3 of 3">
-        <img src="hero-woman.jpg" alt="Grey-haired woman in a black one-piece" style="object-position:center 18%">
-        <a class="s-btn" href="#shop">Shop Drop 01</a>
-      </div>
+  <section class="w-hero">
+    <div class="ph"><video src="hero-coming.mp4" poster="hero-coming-poster.jpg" autoplay muted loop playsinline aria-label="Short film: view of a beach from an open van door"></video></div>
+    <div class="panel">
+      <span class="caps" style="color:#D9BDB2">Movement Matter — in the making</span>
+      <h1>Activewear, freed from plastic.</h1>
+      <p class="lead">We’re building the best workout clothes we can make, mostly from trees, not oil. It takes time to get it right. Be here from the beginning.</p>
+      <div class="dark" data-form="hero"></div>
     </div>
-    <button class="s-arrow prev" id="sPrev" aria-label="Previous slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="s-arrow next" id="sNext" aria-label="Next slide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div class="dots" id="dots"><button aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
   </section>
-  
-  <div style="height:56px"></div>
-  <div class="sec-head"><span class="caps">Drop 01</span><a href="#shop" class="caps u">View all</a></div>
-  <div class="grid" data-grid></div>
 
-  <div class="story">
-    <div class="media"><img src="hero-market.jpg" alt="Natural fibres for real movement — woman in a black sports bra and shorts shopping for vegetables" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+  <section class="letter">
+    <div class="ph"><img src="hero-woman.jpg" alt="Grey-haired woman standing in a black one-piece"></div>
     <div class="txt">
-      <span class="caps" style="color:var(--mute)">Our mission</span>
-      <h2>Mostly trees.<br>Not oil.</h2>
-      <p>Most activewear is plastic: polyester, nylon, elastane. Worn tight against the skin, for hours, while you sweat. We make ours mostly from wood.</p>
-      <ul class="pillars">
-        <li><span>Fibre</span><span>94% wood-based viscose</span></li>
-        <li><span>Stretch</span><span>6% elastane — plastic, and we say so</span></li>
-        <li><span>Colour</span><span>Black. Only black.</span></li>
-      </ul>
-      <a href="#mission" class="caps u">Read our mission</a>
+      <span class="caps" style="color:var(--mute)">A letter from the studio</span>
+      <p>We’re not a big brand. We haven’t launched anything yet.</p>
+      <p>What we have is a mission: to make the best workout clothes there are — and to make them without the plastic everyone else puts against your skin.</p>
+      <p>That takes time. The right fabric, the right fit, testing it until it holds. We’d rather show you the work than pretend it’s done.</p>
+      <p>If you believe what we believe, come with us. From the start.</p>
+      <p class="sig">— Movement Matter</p>
     </div>
-  </div>
+  </section>
+
+  <section class="belief">
+    <span class="caps">What we believe</span>
+    <p>Most activewear is plastic.</p>
+    <p class="m">Worn tight against the skin, for hours, while you sweat.</p>
+    <p>Ours will be made mostly from wood.</p>
+  </section>
+
+  <section class="drop">
+    <div class="sec-head"><span class="caps">The first pieces</span><span class="caps" style="color:var(--mute)">In the making</span></div>
+    <div class="strip">
+      <figure><img src="strap-close.jpg" alt="Strap top in black" style="object-position:center 30%"><figcaption><b>No. 01</b> Strap Top<i>In the making</i></figcaption></figure>
+      <figure><img src="pant-stride.jpg" alt="Wide-leg pant in black" style="object-position:center 40%"><figcaption><b>No. 02</b> Wide-Leg Pant<i>In the making</i></figcaption></figure>
+      <figure><img src="short-walk.jpg" alt="High short in black" style="object-position:center 45%"><figcaption><b>No. 03</b> High Short<i>In the making</i></figcaption></figure>
+      <figure><img src="top-sit.jpg" alt="Square-neck top in black" style="object-position:center 35%"><figcaption><b>No. 04</b> Square Top<i>In the making</i></figcaption></figure>
+      <figure><img src="tee-model.jpg" alt="Oversized tee in black" style="object-position:center 30%"><figcaption><b>No. 05</b> Oversized Tee<i>In the making</i></figcaption></figure>
+    </div>
+    <p class="cap">Five pieces in black. Not for sale yet — sign up and you’ll be the first to know when they are.</p>
+  </section>
+
+  <section class="where">
+    <div class="m-head"><span class="caps" style="color:var(--mute)">Where we are</span><h2>Day one.</h2></div>
+    <ul class="pillars">
+      <li><span>The mission</span><span>Free activewear from plastic</span></li>
+      <li><span>The fabric</span><span>94% wood-based viscose, 6% stretch — in development</span></li>
+      <li><span>The first pieces</span><span>Five, in black — in the making</span></li>
+      <li><span>You</span><span>We need you here from the start</span></li>
+    </ul>
+    <a href="#mission" class="caps u">Read the mission</a>
+  </section>
 
   <section class="join" id="join-home">
-    <span class="caps" style="color:#D9BDB2">The list</span>
-    <h2>Be first for Drop 02.</h2>
-    <p class="lead">24 hours’ early access to every drop, and the first look at new pieces. No spam.</p>
+    <span class="caps" style="color:#D9BDB2">Come with us</span>
+    <h2>Be here from the beginning.</h2>
+    <p class="lead">Sign up and you’ll be the first to know when the first pieces are ready.</p>
     <div class="dark" data-form="join"></div>
   </section>
-</section>
 
-<!-- SHOP -->
-<section class="view" id="view-shop">
-  <div class="intro" style="padding:56px var(--pad) 40px">
-    <h1 style="font-size:clamp(28px,3.4vw,44px)">Drop 01</h1>
-    <p style="margin-bottom:0">Five pieces in black. Sold out — join the list for Drop 02.</p>
+  <div class="trio-w">
+    <div class="m-head">
+      <span class="caps" style="color:var(--mute)">Who we make it for</span>
+      <h2>Material matters. Movement matters. You matter.</h2>
+    </div>
+    <div class="trio">
+      <figure><img src="m-move.jpg" alt="Woman in black sitting on stone steps"><figcaption><strong>Material matters.</strong> What sits on your skin for hours should be made of something better.</figcaption></figure>
+      <figure><img src="m-cap.jpg" alt="Woman in a black sports bra, cap and headscarf"><figcaption><strong>Movement matters.</strong> Pilates at seven, coffee at nine, a long walk after. Nothing to change out of.</figcaption></figure>
+      <figure><img src="m-strap.jpg" alt="Close-up of a black strap on a shoulder"><figcaption><strong>You matter.</strong> Real women, every age, every body. Strength, not perfection.</figcaption></figure>
+    </div>
   </div>
-  <div class="grid" data-grid></div>
-  <section class="join" style="margin-top:96px">
-    <h2>Be first for Drop 02.</h2>
-    <p class="lead">24 hours’ early access to every drop. No spam.</p>
-    <div class="dark" data-form="shop"></div>
-  </section>
+  <div style="height:clamp(96px,10vw,140px)"></div>
 </section>
 
 <!-- MISSION -->
@@ -323,7 +394,7 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
       <span class="caps" style="color:var(--mute)">Our mission</span>
       <h1>Made of what matters.</h1>
       <p class="lead">Most activewear is plastic. We wear it tight against the skin, for hours, while we sweat — and almost nobody reads the label.</p>
-      <p>Movement Matter makes activewear mostly from trees, not oil. Fewer pieces, in black, released in small drops — and honest about what’s in them.</p>
+      <p>Movement Matter makes activewear mostly from trees, not oil. Fewer pieces, in black — and honest about what’s in them.</p>
     </div>
   </div>
 
@@ -394,47 +465,20 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
   </div>
 
   <section class="join">
-    <h2>Be first for Drop 02.</h2>
-    <p class="lead">24 hours’ early access to every drop, and the occasional letter on fabric and movement. No spam.</p>
+    <h2>Be here from the beginning.</h2>
+    <p class="lead">Sign up and you’ll be the first to know when the first pieces are ready.</p>
     <div class="dark" data-form="mission"></div>
   </section>
 </section>
 
-<!-- PRODUCT -->
-<section class="view" id="view-product">
-  <div class="pdp">
-    <div class="gal" id="gal"></div>
-    <div class="info">
-      <p class="crumb caps"><a href="#shop">Shop</a> / <span id="crumb"></span></p>
-      <h1 id="pName"></h1>
-      <p class="type" id="pType"></p>
-      <div class="row"><span id="pPrice"></span><span class="caps" style="color:var(--mute)">Black · Sold out</span></div>
-      <p class="desc" id="pDesc"></p>
-      <ul class="pts" id="pPts"></ul>
-      <span class="caps lbl">Size</span>
-      <div class="sizes"><button disabled>XS</button><button disabled>S</button><button disabled>M</button><button disabled>L</button><button disabled>XL</button></div>
-      <button class="soldbtn" disabled>Sold out</button>
-      <div class="notify" id="notify"></div>
-      <details open><summary class="caps">Fit</summary><p id="pFit"></p></details>
-      <details><summary class="caps">Material</summary><p id="pMat"></p></details>
-      <details><summary class="caps">Care</summary><p>Wash cold, inside out. Dry flat. No tumble dryer.</p></details>
-    </div>
-  </div>
-  <div class="more">
-    <div class="sec-head"><span class="caps">Also in Drop 01</span></div>
-    <div class="grid" id="more"></div>
-  </div>
-</section>
 </main>
 
 <footer>
   <a href="#home" class="logo" aria-label="Movement Matter — home"><span class="l1">MOVEMENT</span><span class="l2">MATTER</span></a>
   <div class="cols">
-    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Shop</span><a href="#shop">Drop 01</a><a href="#join" data-join>Join the list</a></div>
-    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Info</span><a href="#mission">Mission</a><a href="#home">Shipping &amp; returns</a><a href="#home">Contact</a></div>
-    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Follow</span><a href="#home">Instagram</a><a href="#home">TikTok</a></div>
+    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Movement Matter</span><a href="#mission">Mission</a><a href="#join" data-join>Sign up</a><a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
-  <div class="legal caps" style="font-size:10px"><span>© 2026 Movement Matter · [Company &amp; CVR]</span><span>Denmark · DKK</span></div>
+  <div class="legal caps" style="font-size:10px"><span>© 2026 Movement Matter</span><span>Denmark</span></div>
 </footer>
 
 <!-- Netlify Forms: static copy so Netlify detects the form at deploy. The visible forms are built by the script below. -->
@@ -447,9 +491,9 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
     <div class="ph"><img src="pop.jpg" alt=""></div>
     <div class="body">
       <button class="x" id="mClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-      <span class="caps" style="color:var(--mute)">Drop 01 sold out</span>
-      <h2 id="mTitle">Be first for Drop 02.</h2>
-      <p class="lead">Join the list for 24 hours’ early access.</p>
+      <span class="caps" style="color:var(--mute)">Movement Matter — in the making</span>
+      <h2 id="mTitle">Be here from the beginning.</h2>
+      <p class="lead">Sign up and you’ll be the first to know when the first pieces are ready.</p>
       <div data-form="modal"></div>
       <button class="skip" id="mSkip">No thanks</button>
     </div>
@@ -458,64 +502,13 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
 
 <script>
 (function(){
-  var BLACK = [{n:'Black',h:'#111111'}];
-  var PRODUCTS = [
-    {id:'no-01', name:'No. 01', type:'Strap Top', colour:'Black', colours:BLACK, img:'strap-close.jpg', pos:'center 30%', hover:'strap-back-mm.jpg', hoverPos:'center 30%',
-     price:'399 DKK',
-     gallery:[['strap-close.jpg','No. 01 Strap Top in black, close-up','center 30%'],
-              ['strap-back-mm.jpg','No. 01 Strap Top in black, back view with adjustable straps and Movement Matter logo','center 30%'],
-              ['strap-full.jpg','No. 01 Strap Top in black, worn with No. 02 Wide-Leg Pant','center 30%']],
-     desc:'A close-fitting strap top with a soft built-in shelf bra and fine adjustable straps — enough support for Pilates and yoga, simple enough to wear all day.',
-     points:['Built-in shelf bra for light, everyday support','Openings for removable pads (pads sold separately)','Fine adjustable straps','Scoop neck, body-hugging fit, hip length','Four-way stretch'],
-     fit:'True to size, with a close, second-skin fit. Between sizes? Size down for more support. Model is [HEIGHT] and wears size [SIZE].'},
-    {id:'no-02', name:'No. 02', type:'Wide-Leg Pant', colour:'Black', colours:BLACK, img:'pant-stride.jpg', pos:'center 40%', hover:'pant-waist-mm.jpg', hoverPos:'center 50%',
-     price:'599 DKK',
-     gallery:[['pant-stride.jpg','No. 02 Wide-Leg Pant in black, walking, side view','center 40%'],
-              ['pant-stand.jpg','No. 02 Wide-Leg Pant in black, full length, front view','center 40%'],
-              ['pant-waist-mm.jpg','No. 02 Wide-Leg Pant, high waistband with the Movement Matter logo at the back','center 50%'],
-              ['pant-sit.jpg','No. 02 Wide-Leg Pant in black, worn seated','center 40%']],
-     desc:'A high-rise, wide-leg pant that moves like a legging and looks like a trouser. Wear it to class, then straight on to lunch.',
-     points:['High rise with a wide, double-layer waistband — wear it up or fold it down','Relaxed wide leg, full length','No front seam; shaped back seams','Hidden pocket at the back waist','Four-way stretch'],
-     fit:'True to size. Between sizes? Size down for a closer fit. Inseam: [INSEAM] cm. Model is [HEIGHT] and wears size [SIZE].'},
-    {id:'no-03', name:'No. 03', type:'High Short', colour:'Black', colours:BLACK, img:'short-walk.jpg', pos:'center 45%', hover:'short-pocket-mm.jpg', hoverPos:'center 45%',
-     gallery:[['short-walk.jpg','No. 03 High Short in black, walking','center 45%'],
-              ['short-pocket-mm.jpg','No. 03 High Short, side detail with a phone in the side pocket and the Movement Matter logo on the waistband','center 45%'],
-              ['short-front.jpg','No. 03 High Short in black, front view showing the side pocket','center 45%'],
-              ['short-sit.jpg','No. 03 High Short in black, worn seated','center 40%']],
-     price:'429 DKK',
-     desc:'A high-rise, mid-thigh short with real pockets, for hot rooms, warm days and long walks.',
-     points:['High rise with a wide, double-layer waistband','Mid-thigh length','Two deep side pockets and a hidden pocket at the back','Shaped back seams; no front seam','Firm, four-way stretch'],
-     fit:'True to size. Between sizes? Size down for a firmer feel. Inseam: [INSEAM] cm. Model is [HEIGHT] and wears size [SIZE].'},
-    {id:'no-04', name:'No. 04', type:'Square Top', colour:'Black', colours:BLACK, img:'top-sit.jpg', pos:'center 35%', hover:'top-strapback-mm.jpg', hoverPos:'center 30%',
-     gallery:[['top-sit.jpg','No. 04 Square Top in black, close-up','center 35%'],
-              ['top-front.jpg','No. 04 Square Top in black, worn with No. 03 High Short','center 35%'],
-              ['top-strapback-mm.jpg','No. 04 Square Top in black, back view with adjustable straps and Movement Matter logo','center 30%'],
-              ['top-back.jpg','No. 04 Square Top in black, back view showing the open back','center 30%'],
-              ['top-walk.jpg','No. 04 Square Top in black, walking','center 35%']],
-     price:'349 DKK',
-     desc:'A cropped top with a square neck and an open, scooped back, made to be worn on its own or under an open shirt.',
-     points:['Square neck, open scooped back','Wide, comfortable straps','Support band under the bust','Double-layered, with openings for removable pads','Cropped length, four-way stretch'],
-     fit:'True to size. Model is [HEIGHT], cup [CUP], and wears size [SIZE].'},
-    {id:'no-05', name:'No. 05', type:'Oversized Tee', colour:'Black', colours:BLACK, img:'tee-model.jpg', pos:'center 30%', hover:'tee-man.jpg', hoverPos:'center 30%',
-     price:'449 DKK',
-     gallery:[['tee-model.jpg','No. 05 Oversized Tee in black, worn with No. 03 High Short','center 30%'],
-              ['tee-man.jpg','No. 05 Oversized Tee in black, back view with stacked MATTER print','center 30%'],
-              ['tee-front.jpg','No. 05 Oversized Tee, front, with embroidered MATTER at the chest','center center','contain'],
-              ['tee-back.jpg','No. 05 Oversized Tee, back, with stacked MATTER print','center center','contain']],
-     desc:'A heavy, boxy tee cut wide through the body and sleeves. MATTER embroidered small at the chest, and repeated five times down the back. Over the short after class, over everything else the rest of the day.',
-     points:['Oversized, boxy fit with dropped shoulders','Wide short sleeves','Ribbed crew neck','Tonal-cream embroidery at the chest','Stacked MATTER print across the back'],
-     fit:'Oversized by design. Size down for a closer fit. Model is [HEIGHT] and wears size [SIZE].',
-     material:'[FABRIC — e.g. organic cotton, weight in gsm].'}
-  ];
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-
   var joined = false;
   try { joined = localStorage.getItem('mm_joined') === '1'; } catch(e){}
 
   function formHTML(){
-    if (joined) return '<p class="ok">You’re on the list. We’ll write before Drop 02 opens.</p>';
-    return '<form class="lf" novalidate><div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Join</button></div>'+
-      '<p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">By joining you agree to receive emails. Unsubscribe any time.</p></form>';
+    if (joined) return '<p class="ok">You’re in. Thank you for being here from the start. We’ll let you know when the first pieces are ready.</p><p class="after">Until then: <a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">@movementmatter</a> on Instagram.</p>';
+    return '<form class="lf" novalidate><div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></div>'+
+      '<p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">We’ll only email you when the first pieces are ready, or if something really matters. Unsubscribe any time.</p></form>';
   }
   function renderForms(){ document.querySelectorAll('[data-form]').forEach(function(el){ el.innerHTML = formHTML(); }); }
   renderForms();
@@ -523,7 +516,7 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
   function join(){
     joined = true;
     try { localStorage.setItem('mm_joined','1'); } catch(e){}
-    renderForms(); renderNotify();
+    renderForms();
   }
   document.addEventListener('submit', function(e){
     var f = e.target; if (!f.classList.contains('lf')) return;
@@ -531,14 +524,14 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
     var err = f.querySelector('.err'), btn = f.querySelector('button[type=submit]');
     var v = f.querySelector('input[type=email]').value.trim();
     if (!valid(v)) { err.textContent = 'Please enter a valid email address.'; return; }
-    var holder = f.closest('[data-form]'), sizeEl = f.querySelector('select');
+    var holder = f.closest('[data-form]');
     var data = {
       'form-name': 'waitlist',
       email: v,
-      source: holder ? holder.getAttribute('data-form') : 'notify',
-      product: (!holder && current) ? current.name + ' ' + current.type : '',
-      size: sizeEl ? sizeEl.value : '',
-      consent: 'yes — agreed to receive emails'
+      source: holder ? holder.getAttribute('data-form') : 'other',
+      product: '',
+      size: '',
+      consent: 'yes — agreed to be emailed when the first pieces are ready'
     };
     var body = Object.keys(data).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(data[k]); }).join('&');
     err.textContent = ''; if (btn) btn.disabled = true;
@@ -547,6 +540,7 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
         if (!r.ok) throw new Error('status ' + r.status);
         try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'sign_up', signup_source: data.source}); } catch(x){}
         join();
+        if (modal.classList.contains('open')) setTimeout(closeM, 1600);
       })
       .catch(function(){
         err.textContent = 'Something went wrong. Please try again.';
@@ -554,51 +548,12 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
       });
   });
 
-  function tile(p){
-    return '<a class="tile" href="#'+p.id+'"><div class="im">'+
-      '<img src="'+p.img+'" alt="'+esc(p.name+' '+p.type)+' in black" style="object-position:'+p.pos+'">'+
-      (p.hover ? '<img class="h" src="'+p.hover+'" alt="" style="object-position:'+(p.hoverPos||'center')+(p.hoverFit?';object-fit:'+p.hoverFit+';background:#EEE9E6':'')+'">' : '')+
-      '</div><div class="meta"><div><div class="n">'+esc(p.name)+'</div><div class="t">'+esc(p.type)+'</div></div>'+
-      '<div class="p">'+esc(p.price)+'<span class="so">Sold out</span></div></div></a>';
-  }
-  document.querySelectorAll('[data-grid]').forEach(function(g){ g.innerHTML = PRODUCTS.map(tile).join(''); });
-
-  var current = null;
-  function renderNotify(){
-    var n = document.getElementById('notify'); if (!n) return;
-    n.innerHTML = joined
-      ? '<p class="ok">You’re on the list for this piece.</p><p class="fine">We’ll write before Drop 02 opens to everyone else.</p>'
-      : '<span class="caps lbl">Notify me</span><p class="fine" style="margin:0 0 12px">Leave your email and size — we’ll tell you first when it’s back.</p>'+
-        '<form class="lf" novalidate><select aria-label="Your size"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>'+
-        '<div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Notify</button></div><p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">By signing up you agree to receive emails. Unsubscribe any time.</p></form>';
-  }
-  function renderProduct(p){
-    current = p;
-    document.getElementById('crumb').textContent = p.name + ' ' + p.type;
-    document.getElementById('pName').textContent = p.name;
-    document.getElementById('pType').textContent = p.type;
-    document.getElementById('pPrice').textContent = p.price;
-    document.getElementById('pDesc').textContent = p.desc;
-    document.getElementById('pFit').textContent = p.fit;
-    document.getElementById('pMat').textContent = p.material || 'Approx. 94% plant-based viscose, 6% elastane. Final composition and test results: [TEST RESULTS].';
-    document.getElementById('pPts').innerHTML = (p.points||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
-    var g = (p.gallery||[]).map(function(x){
-      if (x[3] === 'video') return '<div class="g"><video src="'+x[0]+'" aria-label="'+esc(x[1])+'" autoplay muted loop playsinline style="object-position:'+x[2]+'"></video></div>';
-      return '<div class="g"'+(x[3]==='contain'?' style="background:#EEE9E6"':'')+'><img src="'+x[0]+'" alt="'+esc(x[1])+'" style="object-position:'+x[2]+(x[3]==='contain'?';object-fit:contain':'')+'"></div>';
-    });
-    if (g.length % 2) g.push('<div class="g"></div>');
-    document.getElementById('gal').innerHTML = g.join('');
-    renderNotify();
-    document.getElementById('more').innerHTML = PRODUCTS.filter(function(x){return x.id!==p.id;}).map(tile).join('');
-  }
-
-  var VIEWS = ['home','shop','mission'];
+  var VIEWS = ['home','mission'];
   function route(){
     var h = (location.hash||'#home').slice(1); if (h === 'about') h = 'mission';
     if (h === 'join') { goJoin(); return; }
-    var p = PRODUCTS.filter(function(x){return x.id===h;})[0];
-    show(p ? 'product' : (VIEWS.indexOf(h) > -1 ? h : 'home'));
-    if (p) { renderProduct(p); document.title = p.name+' '+p.type+' — Movement Matter'; } else document.title = 'Movement Matter';
+    show(VIEWS.indexOf(h) > -1 ? h : 'home');
+    document.title = h === 'mission' ? 'Mission — Movement Matter' : 'Movement Matter';
     window.scrollTo(0,0);
   }
   function show(v){
@@ -615,34 +570,6 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
   document.querySelectorAll('[data-join]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); goJoin(); });
   });
-
-  // slider
-  (function(){
-    var track=document.getElementById('track'); if(!track) return;
-    var slides=track.children, dots=document.querySelectorAll('#dots button'), i=0, timer=null;
-    function go(n){
-      i=(n+slides.length)%slides.length;
-      track.style.transform='translateX('+(-100*i)+'%)';
-      dots.forEach(function(d,k){ d.classList.toggle('on',k===i); d.setAttribute('aria-current',k===i?'true':'false'); });
-      Array.prototype.forEach.call(slides,function(sl,k){
-        sl.setAttribute('aria-hidden',k===i?'false':'true');
-        var v=sl.querySelector('video'); if(!v) return;
-        if(k===i){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else v.pause();
-      });
-    }
-    function start(){ stop(); timer=setInterval(function(){ go(i+1); }, 6000); }
-    function stop(){ if(timer) clearInterval(timer); timer=null; }
-    document.getElementById('sPrev').addEventListener('click',function(){ go(i-1); start(); });
-    document.getElementById('sNext').addEventListener('click',function(){ go(i+1); start(); });
-    dots.forEach(function(d,k){ d.addEventListener('click',function(){ go(k); start(); }); });
-    var sl=document.getElementById('slider');
-    sl.addEventListener('mouseenter',stop); sl.addEventListener('mouseleave',start);
-    var x0=null;
-    sl.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
-    sl.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40){ go(i+(dx<0?1:-1)); start(); } x0=null; });
-    go(0);
-    if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) start();
-  })();
   window.addEventListener('hashchange', route);
   route();
 
@@ -650,17 +577,15 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
     var open = document.getElementById('mnav').classList.toggle('open');
     this.setAttribute('aria-expanded', String(open));
   });
-  document.getElementById('bag').addEventListener('click', function(e){ e.preventDefault(); });
 
   var modal = document.getElementById('modal');
   function closeM(){ modal.classList.remove('open'); try { sessionStorage.setItem('mm_pop','1'); } catch(e){} }
   var seen = false; try { seen = sessionStorage.getItem('mm_pop') === '1'; } catch(e){}
-  if (!seen && !joined) setTimeout(function(){ if (!joined) modal.classList.add('open'); }, 6000);
+  if (!seen && !joined) setTimeout(function(){ if (!joined) modal.classList.add('open'); }, 8000);
   document.getElementById('mClose').addEventListener('click', closeM);
   document.getElementById('mSkip').addEventListener('click', closeM);
   modal.addEventListener('click', function(e){ if (e.target === modal) closeM(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeM(); });
-  document.addEventListener('submit', function(){ if (joined && modal.classList.contains('open')) setTimeout(closeM, 1600); });
 })();
 </script>
 </body>
