@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Movement Matter</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#550210">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#141110; --mute:#6F6762; --line:#E3DCD3; --paper:#F7F3EE; --white:#FFFFFF;
@@ -281,7 +284,10 @@ footer > .logo{justify-self:start}
 .letter .txt{padding:64px clamp(24px,7vw,120px)}
 .letter .txt p{margin:22px 0 0;max-width:460px;font-size:clamp(17px,1.5vw,21px);line-height:1.55}
 .letter .txt p:first-of-type{margin-top:28px}
-.letter .sig{font-weight:700;letter-spacing:.06em}
+.letter .txt p.sig{font-family:"Caveat",cursive;font-size:clamp(28px,2.4vw,36px);font-weight:500;line-height:1.1;margin-top:30px;transform:rotate(-2deg);transform-origin:left;color:var(--red)}
+.letter .txt p.place{margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hand{font-family:"Caveat",cursive;font-size:22px;color:var(--red);display:inline-block;transform:rotate(-2deg)}
+.legal .clock{font-variant-numeric:tabular-nums}
 .strip figure{margin:0}
 .strip figcaption{padding:12px 14px 0;font-size:13px;color:var(--mute)}
 .strip figcaption b{color:var(--ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-right:6px}
@@ -298,7 +304,7 @@ footer > .logo{justify-self:start}
 </head>
 <body>
 
-<div class="bar">In the making — be here from the beginning</div>
+<div class="bar">In the making in North Zealand, Denmark — be here from the beginning</div>
 
 <header>
   <div class="wrap head">
@@ -327,11 +333,13 @@ footer > .logo{justify-self:start}
     <div class="ph"><img src="hero-woman.jpg" alt="Grey-haired woman standing in a black one-piece"></div>
     <div class="txt">
       <span class="caps" style="color:var(--mute)">A letter from the studio</span>
+      <p>Hej,</p>
       <p>We’re not a big brand. We haven’t launched anything yet.</p>
       <p>What we have is a mission: to make the best workout clothes there are — and to make them without the plastic everyone else puts against your skin.</p>
       <p>That takes time. The right fabric, the right fit, testing it until it holds. We’d rather show you the work than pretend it’s done.</p>
       <p>If you believe what we believe, come with us. From the start.</p>
-      <p class="sig">— Movement Matter</p>
+      <p class="sig">— the Movement Matter studio</p>
+      <p class="place">North Zealand, Denmark — december 2026</p>
     </div>
   </section>
 
@@ -351,7 +359,7 @@ footer > .logo{justify-self:start}
       <figure><img src="top-sit.jpg" alt="Square-neck top in black" style="object-position:center 35%"><figcaption><b>No. 04</b> Square Top<i>In the making</i></figcaption></figure>
       <figure><img src="tee-model.jpg" alt="Oversized tee in black" style="object-position:center 30%"><figcaption><b>No. 05</b> Oversized Tee<i>In the making</i></figcaption></figure>
     </div>
-    <p class="cap">Five pieces in black. Not for sale yet — sign up and you’ll be the first to know when they are.</p>
+    <p class="cap">Five pieces in black, designed in North Zealand, Denmark. Not for sale yet — sign up and you’ll be the first to know when they are. <span class="hand">still working on it</span></p>
   </section>
 
   <section class="where">
@@ -477,8 +485,9 @@ footer > .logo{justify-self:start}
   <a href="#home" class="logo" aria-label="Movement Matter — home"><span class="l1">MOVEMENT</span><span class="l2">MATTER</span></a>
   <div class="cols">
     <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Movement Matter</span><a href="#mission">Mission</a><a href="#join" data-join>Sign up</a><a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Studio</span><span>North Zealand, Denmark</span></div>
   </div>
-  <div class="legal caps" style="font-size:10px"><span>© 2026 Movement Matter</span><span>Denmark</span></div>
+  <div class="legal caps" style="font-size:10px"><span>© 2026 Movement Matter · North Zealand, Denmark</span><span>North Zealand <span class="clock" id="cphClock"></span> · 56.0° N, 12.4° E</span></div>
 </footer>
 
 <!-- Netlify Forms: static copy so Netlify detects the form at deploy. The visible forms are built by the script below. -->
@@ -495,7 +504,7 @@ footer > .logo{justify-self:start}
       <h2 id="mTitle">Be here from the beginning.</h2>
       <p class="lead">Sign up and you’ll be the first to know when the first pieces are ready.</p>
       <div data-form="modal"></div>
-      <button class="skip" id="mSkip">No thanks</button>
+      <button class="skip" id="mSkip">Nej tak</button>
     </div>
   </div>
 </div>
@@ -506,7 +515,7 @@ footer > .logo{justify-self:start}
   try { joined = localStorage.getItem('mm_joined') === '1'; } catch(e){}
 
   function formHTML(){
-    if (joined) return '<p class="ok">You’re in. Thank you for being here from the start. We’ll let you know when the first pieces are ready.</p><p class="after">Until then: <a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">@movementmatter</a> on Instagram.</p>';
+    if (joined) return '<p class="ok">Tak. You’re in — thank you for being here from the start. We’ll let you know when the first pieces are ready.</p><p class="after">Until then: <a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">@movementmatter</a> on Instagram.</p>';
     return '<form class="lf" novalidate><div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></div>'+
       '<p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">We’ll only email you when the first pieces are ready, or if something really matters. Unsubscribe any time.</p></form>';
   }
@@ -570,6 +579,9 @@ footer > .logo{justify-self:start}
   document.querySelectorAll('[data-join]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); goJoin(); });
   });
+  (function(){ var el=document.getElementById('cphClock'); if(!el) return;
+    function t(){ try { el.textContent = new Intl.DateTimeFormat('da-DK',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Copenhagen'}).format(new Date()); } catch(e){} }
+    t(); setInterval(t, 30000); })();
   window.addEventListener('hashchange', route);
   route();
 
