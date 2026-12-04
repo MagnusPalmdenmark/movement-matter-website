@@ -272,21 +272,22 @@ footer > .logo{justify-self:start}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
   .strip img{flex:0 0 62%;scroll-snap-align:start}
   .head .r .jbtn{padding:8px 10px;font-size:10px}
+  .dsk{display:none}
 }
 </style>
 </head>
 <body>
 
-<div class="bar">Drop 02 is coming — join the list</div>
+<div class="bar">Drop 02 is coming — sign up for the drop</div>
 
 <header>
   <div class="wrap head">
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     <nav class="caps" aria-label="Main"><a href="#home">Home</a><a href="#mission">Mission</a></nav>
     <a href="#home" class="logo" aria-label="Movement Matter — home"><span class="l1">MOVEMENT</span><span class="l2">MATTER</span></a>
-    <div class="r caps"><a href="#join" class="jbtn" data-join>Join the list</a></div>
+    <div class="r caps"><a href="#join" class="jbtn" data-join>Sign up<span class="dsk"> for the drop</span></a></div>
   </div>
-  <div class="mnav caps" id="mnav"><a href="#home">Home</a><a href="#mission">Mission</a><a href="#join" data-join>Join the list</a></div>
+  <div class="mnav caps" id="mnav"><a href="#home">Home</a><a href="#mission">Mission</a><a href="#join" data-join>Sign up for the drop</a></div>
 </header>
 
 <main>
@@ -297,7 +298,7 @@ footer > .logo{justify-self:start}
     <div class="panel">
       <span class="caps" style="color:#D9BDB2">Movement Matter</span>
       <h1>Made of what matters.</h1>
-      <p class="lead">Activewear made mostly from trees, not oil. Released in small drops, in black. Join the list for first access to Drop 02.</p>
+      <p class="lead">Activewear made mostly from trees, not oil. Released in small drops, in black. Sign up and we’ll let you know when Drop 02 opens.</p>
       <div class="dark" data-form="hero"></div>
     </div>
   </section>
@@ -337,9 +338,9 @@ footer > .logo{justify-self:start}
   </section>
 
   <section class="join" id="join-home">
-    <span class="caps" style="color:#D9BDB2">The list</span>
+    <span class="caps" style="color:#D9BDB2">Drop 02</span>
     <h2>Be first for Drop 02.</h2>
-    <p class="lead">24 hours’ early access, and the first look at new pieces. No spam.</p>
+    <p class="lead">Sign up for the drop. We’ll let you know when it opens — 24 hours before everyone else.</p>
     <div class="dark" data-form="join"></div>
   </section>
 
@@ -437,7 +438,7 @@ footer > .logo{justify-self:start}
 
   <section class="join">
     <h2>Be first for Drop 02.</h2>
-    <p class="lead">24 hours’ early access to every drop, and the occasional letter on fabric and movement. No spam.</p>
+    <p class="lead">Sign up for the drop. We’ll let you know when it opens — 24 hours before everyone else.</p>
     <div class="dark" data-form="mission"></div>
   </section>
 </section>
@@ -447,7 +448,7 @@ footer > .logo{justify-self:start}
 <footer>
   <a href="#home" class="logo" aria-label="Movement Matter — home"><span class="l1">MOVEMENT</span><span class="l2">MATTER</span></a>
   <div class="cols">
-    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Movement Matter</span><a href="#mission">Mission</a><a href="#join" data-join>Join the list</a></div>
+    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Movement Matter</span><a href="#mission">Mission</a><a href="#join" data-join>Sign up for the drop</a><a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="legal caps" style="font-size:10px"><span>© 2026 Movement Matter</span><span>Denmark</span></div>
 </footer>
@@ -464,7 +465,7 @@ footer > .logo{justify-self:start}
       <button class="x" id="mClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <span class="caps" style="color:var(--mute)">Drop 02 is coming</span>
       <h2 id="mTitle">Be first for Drop 02.</h2>
-      <p class="lead">Join the list for 24 hours’ early access.</p>
+      <p class="lead">Sign up and we’ll let you know when it opens — 24 hours before everyone else.</p>
       <div data-form="modal"></div>
       <button class="skip" id="mSkip">No thanks</button>
     </div>
@@ -477,9 +478,9 @@ footer > .logo{justify-self:start}
   try { joined = localStorage.getItem('mm_joined') === '1'; } catch(e){}
 
   function formHTML(){
-    if (joined) return '<p class="ok">You’re on the list. We’ll write before Drop 02 opens.</p>';
-    return '<form class="lf" novalidate><div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Join</button></div>'+
-      '<p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">By joining you agree to receive emails. Unsubscribe any time.</p></form>';
+    if (joined) return '<p class="ok">You’re signed up. We’ll let you know when Drop 02 opens.</p><p class="after">Until then: <a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">@movementmatter</a> on Instagram.</p>';
+    return '<form class="lf" novalidate><div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></div>'+
+      '<p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">We’ll only email you when the drop opens, or if something really matters. Unsubscribe any time.</p></form>';
   }
   function renderForms(){ document.querySelectorAll('[data-form]').forEach(function(el){ el.innerHTML = formHTML(); }); }
   renderForms();
@@ -502,7 +503,7 @@ footer > .logo{justify-self:start}
       source: holder ? holder.getAttribute('data-form') : 'other',
       product: '',
       size: '',
-      consent: 'yes — agreed to receive emails'
+      consent: 'yes — agreed to be emailed about the drop'
     };
     var body = Object.keys(data).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(data[k]); }).join('&');
     err.textContent = ''; if (btn) btn.disabled = true;
