@@ -253,7 +253,7 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
 .belief p + p{margin-top:.5em}
 .belief p.m{color:#B9AFA8}
 .belief .caps{display:block;margin-bottom:32px;color:var(--mute)}
-.drop{padding:0 0 clamp(96px,10vw,140px)}
+.drop{padding:clamp(0px,0vw,0px) 0 clamp(96px,10vw,140px)}
 .drop .sec-head{margin-bottom:16px}
 .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .strip img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#E9E3DC}
@@ -270,36 +270,68 @@ footer > .logo{justify-self:start}
   .w-hero .ph img{object-position:center 12%}
   .w-hero .panel{padding:48px var(--pad) 56px}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
-  .strip img{flex:0 0 62%;scroll-snap-align:start}
   .head .r .jbtn{padding:8px 10px;font-size:10px}
   .dsk{display:none}
+}
+
+.w-hero .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.letter{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--white)}
+.letter .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#E9E3DC}
+.letter .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.letter .txt{padding:64px clamp(24px,7vw,120px)}
+.letter .txt p{margin:22px 0 0;max-width:460px;font-size:clamp(17px,1.5vw,21px);line-height:1.55}
+.letter .txt p:first-of-type{margin-top:28px}
+.letter .sig{font-weight:700;letter-spacing:.06em}
+.strip figure{margin:0}
+.strip figcaption{padding:12px 14px 0;font-size:13px;color:var(--mute)}
+.strip figcaption b{color:var(--ink);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-right:6px}
+.strip figcaption i{display:block;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-top:4px}
+.where{padding:0 var(--pad) clamp(96px,10vw,140px);max-width:900px}
+.where .pillars{margin:8px 0 32px}
+@media (max-width:900px){
+  .letter{grid-template-columns:1fr}
+  .letter .txt{padding:48px var(--pad) 56px}
+  .strip figure{flex:0 0 62%;scroll-snap-align:start}
+  .strip figure img{width:100%}
 }
 </style>
 </head>
 <body>
 
-<div class="bar">Drop 02 is coming — sign up for the drop</div>
+<div class="bar">In the making — be here from the beginning</div>
 
 <header>
   <div class="wrap head">
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     <nav class="caps" aria-label="Main"><a href="#home">Home</a><a href="#mission">Mission</a></nav>
     <a href="#home" class="logo" aria-label="Movement Matter — home"><span class="l1">MOVEMENT</span><span class="l2">MATTER</span></a>
-    <div class="r caps"><a href="#join" class="jbtn" data-join>Sign up<span class="dsk"> for the drop</span></a></div>
+    <div class="r caps"><a href="#join" class="jbtn" data-join>Sign up<span class="dsk"> — be here from the start</span></a></div>
   </div>
-  <div class="mnav caps" id="mnav"><a href="#home">Home</a><a href="#mission">Mission</a><a href="#join" data-join>Sign up for the drop</a></div>
+  <div class="mnav caps" id="mnav"><a href="#home">Home</a><a href="#mission">Mission</a><a href="#join" data-join>Sign up</a></div>
 </header>
 
 <main>
 <!-- HOME -->
 <section class="view" id="view-home">
   <section class="w-hero">
-    <div class="ph"><img src="hero-woman.jpg" alt="Grey-haired woman standing in a black one-piece"></div>
+    <div class="ph"><video src="hero-coming.mp4" poster="hero-coming-poster.jpg" autoplay muted loop playsinline aria-label="Short film: view of a beach from an open van door"></video></div>
     <div class="panel">
-      <span class="caps" style="color:#D9BDB2">Movement Matter</span>
-      <h1>Made of what matters.</h1>
-      <p class="lead">Activewear made mostly from trees, not oil. Released in small drops, in black. Sign up and we’ll let you know when Drop 02 opens.</p>
+      <span class="caps" style="color:#D9BDB2">Movement Matter — in the making</span>
+      <h1>Activewear, freed from plastic.</h1>
+      <p class="lead">We’re building the best workout clothes we can make, mostly from trees, not oil. It takes time to get it right. Be here from the beginning.</p>
       <div class="dark" data-form="hero"></div>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="ph"><img src="hero-woman.jpg" alt="Grey-haired woman standing in a black one-piece"></div>
+    <div class="txt">
+      <span class="caps" style="color:var(--mute)">A letter from the studio</span>
+      <p>We’re not a big brand. We haven’t launched anything yet.</p>
+      <p>What we have is a mission: to make the best workout clothes there are — and to make them without the plastic everyone else puts against your skin.</p>
+      <p>That takes time. The right fabric, the right fit, testing it until it holds. We’d rather show you the work than pretend it’s done.</p>
+      <p>If you believe what we believe, come with us. From the start.</p>
+      <p class="sig">— Movement Matter</p>
     </div>
   </section>
 
@@ -307,40 +339,36 @@ footer > .logo{justify-self:start}
     <span class="caps">What we believe</span>
     <p>Most activewear is plastic.</p>
     <p class="m">Worn tight against the skin, for hours, while you sweat.</p>
-    <p>We make ours mostly from wood.</p>
+    <p>Ours will be made mostly from wood.</p>
   </section>
 
-  <div class="story" style="margin-top:0">
-    <div class="media"><img src="m-fabric.jpg" alt="Close-up of black fabric in warm light" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
-    <div class="txt">
-      <span class="caps" style="color:var(--mute)">The material</span>
-      <h2>94% wood.<br>6% stretch.</h2>
-      <p>Wood-based viscose for softness and breathability. A little elastane for stretch — it is plastic, and we say so.</p>
-      <ul class="pillars">
-        <li><span>Fibre</span><span>LENZING™ ECOVERO™ viscose</span></li>
-        <li><span>Wood</span><span>FSC® or PEFC certified sources</span></li>
-        <li><span>Colour</span><span>Black. Only black.</span></li>
-      </ul>
-      <a href="#mission" class="caps u">Read our mission</a>
-    </div>
-  </div>
-
-  <section class="drop" style="padding-top:clamp(96px,10vw,140px)">
-    <div class="sec-head"><span class="caps">Drop 01 — first edition</span><span class="caps" style="color:var(--mute)">Five pieces in black</span></div>
+  <section class="drop">
+    <div class="sec-head"><span class="caps">The first pieces</span><span class="caps" style="color:var(--mute)">In the making</span></div>
     <div class="strip">
-      <img src="strap-close.jpg" alt="Strap top in black" style="object-position:center 30%">
-      <img src="pant-stride.jpg" alt="Wide-leg pant in black" style="object-position:center 40%">
-      <img src="short-walk.jpg" alt="High short in black" style="object-position:center 45%">
-      <img src="top-sit.jpg" alt="Square-neck top in black" style="object-position:center 35%">
-      <img src="tee-model.jpg" alt="Oversized tee in black" style="object-position:center 30%">
+      <figure><img src="strap-close.jpg" alt="Strap top in black" style="object-position:center 30%"><figcaption><b>No. 01</b> Strap Top<i>In the making</i></figcaption></figure>
+      <figure><img src="pant-stride.jpg" alt="Wide-leg pant in black" style="object-position:center 40%"><figcaption><b>No. 02</b> Wide-Leg Pant<i>In the making</i></figcaption></figure>
+      <figure><img src="short-walk.jpg" alt="High short in black" style="object-position:center 45%"><figcaption><b>No. 03</b> High Short<i>In the making</i></figcaption></figure>
+      <figure><img src="top-sit.jpg" alt="Square-neck top in black" style="object-position:center 35%"><figcaption><b>No. 04</b> Square Top<i>In the making</i></figcaption></figure>
+      <figure><img src="tee-model.jpg" alt="Oversized tee in black" style="object-position:center 30%"><figcaption><b>No. 05</b> Oversized Tee<i>In the making</i></figcaption></figure>
     </div>
-    <p class="cap">The first five pieces. Drop 02 opens to the list first.</p>
+    <p class="cap">Five pieces in black. Not for sale yet — sign up and you’ll be the first to know when they are.</p>
+  </section>
+
+  <section class="where">
+    <div class="m-head"><span class="caps" style="color:var(--mute)">Where we are</span><h2>Day one.</h2></div>
+    <ul class="pillars">
+      <li><span>The mission</span><span>Free activewear from plastic</span></li>
+      <li><span>The fabric</span><span>94% wood-based viscose, 6% stretch — in development</span></li>
+      <li><span>The first pieces</span><span>Five, in black — in the making</span></li>
+      <li><span>You</span><span>We need you here from the start</span></li>
+    </ul>
+    <a href="#mission" class="caps u">Read the mission</a>
   </section>
 
   <section class="join" id="join-home">
-    <span class="caps" style="color:#D9BDB2">Drop 02</span>
-    <h2>Be first for Drop 02.</h2>
-    <p class="lead">Sign up for the drop. We’ll let you know when it opens — 24 hours before everyone else.</p>
+    <span class="caps" style="color:#D9BDB2">Come with us</span>
+    <h2>Be here from the beginning.</h2>
+    <p class="lead">Sign up and you’ll be the first to know when the first pieces are ready.</p>
     <div class="dark" data-form="join"></div>
   </section>
 
@@ -366,7 +394,7 @@ footer > .logo{justify-self:start}
       <span class="caps" style="color:var(--mute)">Our mission</span>
       <h1>Made of what matters.</h1>
       <p class="lead">Most activewear is plastic. We wear it tight against the skin, for hours, while we sweat — and almost nobody reads the label.</p>
-      <p>Movement Matter makes activewear mostly from trees, not oil. Fewer pieces, in black, released in small drops — and honest about what’s in them.</p>
+      <p>Movement Matter makes activewear mostly from trees, not oil. Fewer pieces, in black — and honest about what’s in them.</p>
     </div>
   </div>
 
@@ -437,8 +465,8 @@ footer > .logo{justify-self:start}
   </div>
 
   <section class="join">
-    <h2>Be first for Drop 02.</h2>
-    <p class="lead">Sign up for the drop. We’ll let you know when it opens — 24 hours before everyone else.</p>
+    <h2>Be here from the beginning.</h2>
+    <p class="lead">Sign up and you’ll be the first to know when the first pieces are ready.</p>
     <div class="dark" data-form="mission"></div>
   </section>
 </section>
@@ -448,7 +476,7 @@ footer > .logo{justify-self:start}
 <footer>
   <a href="#home" class="logo" aria-label="Movement Matter — home"><span class="l1">MOVEMENT</span><span class="l2">MATTER</span></a>
   <div class="cols">
-    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Movement Matter</span><a href="#mission">Mission</a><a href="#join" data-join>Sign up for the drop</a><a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><span class="caps" style="color:var(--mute);margin-bottom:4px">Movement Matter</span><a href="#mission">Mission</a><a href="#join" data-join>Sign up</a><a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">Instagram</a></div>
   </div>
   <div class="legal caps" style="font-size:10px"><span>© 2026 Movement Matter</span><span>Denmark</span></div>
 </footer>
@@ -463,9 +491,9 @@ footer > .logo{justify-self:start}
     <div class="ph"><img src="pop.jpg" alt=""></div>
     <div class="body">
       <button class="x" id="mClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-      <span class="caps" style="color:var(--mute)">Drop 02 is coming</span>
-      <h2 id="mTitle">Be first for Drop 02.</h2>
-      <p class="lead">Sign up and we’ll let you know when it opens — 24 hours before everyone else.</p>
+      <span class="caps" style="color:var(--mute)">Movement Matter — in the making</span>
+      <h2 id="mTitle">Be here from the beginning.</h2>
+      <p class="lead">Sign up and you’ll be the first to know when the first pieces are ready.</p>
       <div data-form="modal"></div>
       <button class="skip" id="mSkip">No thanks</button>
     </div>
@@ -478,9 +506,9 @@ footer > .logo{justify-self:start}
   try { joined = localStorage.getItem('mm_joined') === '1'; } catch(e){}
 
   function formHTML(){
-    if (joined) return '<p class="ok">You’re signed up. We’ll let you know when Drop 02 opens.</p><p class="after">Until then: <a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">@movementmatter</a> on Instagram.</p>';
+    if (joined) return '<p class="ok">You’re in. Thank you for being here from the start. We’ll let you know when the first pieces are ready.</p><p class="after">Until then: <a href="https://www.instagram.com/movementmatter/" target="_blank" rel="noopener">@movementmatter</a> on Instagram.</p>';
     return '<form class="lf" novalidate><div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></div>'+
-      '<p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">We’ll only email you when the drop opens, or if something really matters. Unsubscribe any time.</p></form>';
+      '<p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">We’ll only email you when the first pieces are ready, or if something really matters. Unsubscribe any time.</p></form>';
   }
   function renderForms(){ document.querySelectorAll('[data-form]').forEach(function(el){ el.innerHTML = formHTML(); }); }
   renderForms();
@@ -503,7 +531,7 @@ footer > .logo{justify-self:start}
       source: holder ? holder.getAttribute('data-form') : 'other',
       product: '',
       size: '',
-      consent: 'yes — agreed to be emailed about the drop'
+      consent: 'yes — agreed to be emailed when the first pieces are ready'
     };
     var body = Object.keys(data).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(data[k]); }).join('&');
     err.textContent = ''; if (btn) btn.disabled = true;
