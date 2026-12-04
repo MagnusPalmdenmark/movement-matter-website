@@ -437,6 +437,11 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
   <div class="legal caps" style="font-size:10px"><span>© 2026 Movement Matter · [Company &amp; CVR]</span><span>Denmark · DKK</span></div>
 </footer>
 
+<!-- Netlify Forms: static copy so Netlify detects the form at deploy. The visible forms are built by the script below. -->
+<form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="email" name="email"><input type="text" name="source"><input type="text" name="product"><input type="text" name="size"><input type="text" name="consent"><input type="text" name="bot-field">
+</form>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="dialog">
     <div class="ph"><img src="pop.jpg" alt=""></div>
@@ -523,9 +528,30 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
   document.addEventListener('submit', function(e){
     var f = e.target; if (!f.classList.contains('lf')) return;
     e.preventDefault();
+    var err = f.querySelector('.err'), btn = f.querySelector('button[type=submit]');
     var v = f.querySelector('input[type=email]').value.trim();
-    if (!valid(v)) { f.querySelector('.err').textContent = 'Please enter a valid email address.'; return; }
-    join();
+    if (!valid(v)) { err.textContent = 'Please enter a valid email address.'; return; }
+    var holder = f.closest('[data-form]'), sizeEl = f.querySelector('select');
+    var data = {
+      'form-name': 'waitlist',
+      email: v,
+      source: holder ? holder.getAttribute('data-form') : 'notify',
+      product: (!holder && current) ? current.name + ' ' + current.type : '',
+      size: sizeEl ? sizeEl.value : '',
+      consent: 'yes — agreed to receive emails'
+    };
+    var body = Object.keys(data).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(data[k]); }).join('&');
+    err.textContent = ''; if (btn) btn.disabled = true;
+    fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
+      .then(function(r){
+        if (!r.ok) throw new Error('status ' + r.status);
+        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'sign_up', signup_source: data.source}); } catch(x){}
+        join();
+      })
+      .catch(function(){
+        err.textContent = 'Something went wrong. Please try again.';
+        if (btn) btn.disabled = false;
+      });
   });
 
   function tile(p){
@@ -544,7 +570,7 @@ details p{margin:12px 0 0;font-size:13px;color:var(--mute)}
       ? '<p class="ok">You’re on the list for this piece.</p><p class="fine">We’ll write before Drop 02 opens to everyone else.</p>'
       : '<span class="caps lbl">Notify me</span><p class="fine" style="margin:0 0 12px">Leave your email and size — we’ll tell you first when it’s back.</p>'+
         '<form class="lf" novalidate><select aria-label="Your size"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>'+
-        '<div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Notify</button></div><p class="err" aria-live="polite"></p></form>';
+        '<div class="lform"><input type="email" placeholder="Email address" aria-label="Email address" autocomplete="email"><button type="submit">Notify</button></div><p class="err" aria-live="polite"></p><p class="fine" style="margin-top:0">By signing up you agree to receive emails. Unsubscribe any time.</p></form>';
   }
   function renderProduct(p){
     current = p;
